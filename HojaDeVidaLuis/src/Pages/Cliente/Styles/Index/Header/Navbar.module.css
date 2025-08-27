@@ -1,0 +1,70 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  padding: 0.5rem 0; /* Reducido para pantallas pequeñas */
+  width: 100%;
+}
+
+.perfil {
+  width: 50px; /* Reducido para mejor adaptabilidad */
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.navLinks {
+  gap: 1rem; /* Reducido para mejor adaptabilidad */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+  justify-content: center;
+}
+
+.linkNav {
+  color: var(--text-light);
+  font-weight: 500;
+  position: relative;
+  padding: 0.25rem 0.5rem; /* Padding horizontal y vertical para mejor área táctil */
+  white-space: nowrap;
+  transition: color 0.3s ease;
+  text-decoration: none;
+  font-size: 0.9rem; /* Tamaño base más pequeño */
+}
+
+/* Media queries para diferentes tamaños de pantalla */
+@media (max-width: 576px) {
+  .perfil {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .navLinks {
+    gap: 0.5rem;
+  }
+  
+  .linkNav {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .perfil {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .navLinks {
+    gap: 2rem;
+  }
+  
+  .linkNav {
+    font-size: 1rem;
+  }
+}
