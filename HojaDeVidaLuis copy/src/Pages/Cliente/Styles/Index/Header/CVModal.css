@@ -1,0 +1,578 @@
+/* CV Modal Styles - Efecto 3D Tridimensional */
+.cv-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  visibility: hidden;
+  perspective: 1000px;
+  perspective-origin: center center;
+}
+
+.cv-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cv-modal-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 40px);
+  box-sizing: border-box;
+}
+
+.cv-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: clamp(800px, 90vw, 1200px);
+  max-height: clamp(600px, 85vh, 800px);
+  background: linear-gradient(145deg, 
+    rgba(10, 10, 15, 0.95) 0%, 
+    rgba(20, 20, 30, 0.98) 50%, 
+    rgba(5, 5, 10, 0.95) 100%);
+  border-radius: 24px;
+  box-shadow: 
+    0 25px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+/* Efecto 3D específico para cada tipo */
+.cv-modal-civil {
+  box-shadow: 
+    0 25px 80px rgba(255, 140, 0, 0.3),
+    0 0 0 1px rgba(255, 140, 0, 0.2),
+    inset 0 1px 0 rgba(255, 140, 0, 0.1);
+  border-color: rgba(255, 140, 0, 0.3);
+}
+
+.cv-modal-software {
+  box-shadow: 
+    0 25px 80px rgba(0, 212, 255, 0.3),
+    0 0 0 1px rgba(0, 212, 255, 0.2),
+    inset 0 1px 0 rgba(0, 212, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+/* Header */
+.cv-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(20px, 4vw, 32px) clamp(20px, 4vw, 32px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: clamp(16px, 3vw, 24px);
+}
+
+.cv-modal-title-section {
+  flex: 1;
+}
+
+.cv-modal-title {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 clamp(4px, 1vw, 8px) 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(135deg, #fff 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cv-modal-civil .cv-modal-title {
+  background: linear-gradient(135deg, #fff 0%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cv-modal-subtitle {
+  font-size: clamp(14px, 2.5vw, 18px);
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-weight: 400;
+}
+
+.cv-modal-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: clamp(36px, 6vw, 44px);
+  height: clamp(36px, 6vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: clamp(18px, 3vw, 24px);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  margin-left: clamp(12px, 2vw, 20px);
+}
+
+.cv-modal-close:hover {
+  background: rgba(255, 59, 59, 0.8);
+  border-color: rgba(255, 59, 59, 0.6);
+  transform: scale(1.1);
+  box-shadow: 0 4px 20px rgba(255, 59, 59, 0.4);
+}
+
+/* Body */
+.cv-modal-body {
+  padding: 0 clamp(20px, 4vw, 32px);
+  max-height: clamp(400px, 60vh, 500px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.5) rgba(255, 255, 255, 0.1);
+}
+
+.cv-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cv-modal-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.cv-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.5);
+  border-radius: 3px;
+}
+
+.cv-modal-civil .cv-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 140, 0, 0.5);
+}
+
+/* Footer */
+.cv-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(8px, 2vw, 16px);
+  padding: clamp(16px, 3vw, 24px) clamp(20px, 4vw, 32px) clamp(20px, 4vw, 32px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: clamp(16px, 3vw, 24px);
+}
+
+.cv-modal-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: clamp(8px, 2vw, 12px) clamp(16px, 3vw, 24px);
+  border-radius: 12px;
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cv-modal-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.cv-modal-btn-primary {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+  border: none;
+  color: #000;
+  padding: clamp(8px, 2vw, 12px) clamp(16px, 3vw, 24px);
+  border-radius: 12px;
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.cv-modal-civil .cv-modal-btn-primary {
+  background: linear-gradient(135deg, #ff8c00 0%, #cc7000 100%);
+  box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+}
+
+.cv-modal-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+}
+
+.cv-modal-civil .cv-modal-btn-primary:hover {
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.4);
+}
+
+/* Content Styles */
+.cv-content {
+  color: #fff;
+}
+
+.cv-section {
+  margin-bottom: clamp(20px, 4vw, 32px);
+}
+
+.cv-section-title {
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 600;
+  color: #00d4ff;
+  margin-bottom: clamp(12px, 2vw, 16px);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 12px);
+}
+
+.civil-content .cv-section-title {
+  color: #ff8c00;
+}
+
+.cv-section-title i {
+  font-size: clamp(16px, 2.5vw, 20px);
+}
+
+.cv-section-text {
+  font-size: clamp(14px, 2.5vw, 16px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: clamp(16px, 3vw, 20px);
+}
+
+/* Skills Grid */
+.cv-skills-grid {
+  display: grid;
+  gap: clamp(12px, 2vw, 16px);
+}
+
+.cv-skill-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: clamp(12px, 2vw, 16px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cv-skill-name {
+  display: block;
+  font-size: clamp(13px, 2.2vw, 15px);
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: clamp(6px, 1vw, 8px);
+}
+
+.cv-skill-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cv-skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #00d4ff 0%, #0099cc 100%);
+  border-radius: 3px;
+  transition: width 1s ease-out;
+}
+
+.civil-content .cv-skill-progress {
+  background: linear-gradient(90deg, #ff8c00 0%, #cc7000 100%);
+}
+
+/* Tech Grid */
+.cv-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(16px, 3vw, 24px);
+}
+
+.cv-tech-category {
+  background: rgba(255, 255, 255, 0.05);
+  padding: clamp(16px, 3vw, 20px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cv-tech-category-title {
+  font-size: clamp(16px, 2.8vw, 18px);
+  font-weight: 600;
+  color: #00d4ff;
+  margin-bottom: clamp(12px, 2vw, 16px);
+}
+
+.civil-content .cv-tech-category-title {
+  color: #ff8c00;
+}
+
+.cv-tech-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(6px, 1vw, 8px);
+}
+
+.cv-tech-item {
+  background: rgba(0, 212, 255, 0.2);
+  color: #00d4ff;
+  padding: clamp(4px, 1vw, 6px) clamp(8px, 1.5vw, 12px);
+  border-radius: 20px;
+  font-size: clamp(12px, 2vw, 14px);
+  font-weight: 500;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.civil-content .cv-tech-item {
+  background: rgba(255, 140, 0, 0.2);
+  color: #ff8c00;
+  border-color: rgba(255, 140, 0, 0.3);
+}
+
+/* Projects Grid */
+.cv-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(16px, 3vw, 20px);
+}
+
+.cv-project-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: clamp(16px, 3vw, 20px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cv-project-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.civil-content .cv-project-item:hover {
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.2);
+  border-color: rgba(255, 140, 0, 0.3);
+}
+
+.cv-project-title {
+  font-size: clamp(16px, 2.8vw, 18px);
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: clamp(8px, 1.5vw, 12px);
+}
+
+.cv-project-description {
+  font-size: clamp(13px, 2.2vw, 15px);
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: clamp(12px, 2vw, 16px);
+  line-height: 1.5;
+}
+
+.cv-project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(4px, 0.8vw, 6px);
+}
+
+.cv-project-tech-item {
+  background: rgba(0, 212, 255, 0.15);
+  color: #00d4ff;
+  padding: clamp(2px, 0.5vw, 4px) clamp(6px, 1vw, 8px);
+  border-radius: 12px;
+  font-size: clamp(11px, 1.8vw, 13px);
+  font-weight: 500;
+}
+
+.civil-content .cv-project-tech-item {
+  background: rgba(255, 140, 0, 0.15);
+  color: #ff8c00;
+}
+
+/* Experience */
+.cv-experience-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: clamp(16px, 3vw, 20px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: clamp(16px, 3vw, 20px);
+}
+
+.cv-experience-title {
+  font-size: clamp(16px, 2.8vw, 18px);
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: clamp(4px, 0.8vw, 6px);
+}
+
+.cv-experience-company {
+  font-size: clamp(14px, 2.3vw, 16px);
+  color: #00d4ff;
+  margin-bottom: clamp(12px, 2vw, 16px);
+  font-weight: 500;
+}
+
+.civil-content .cv-experience-company {
+  color: #ff8c00;
+}
+
+.cv-experience-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cv-experience-list li {
+  font-size: clamp(13px, 2.2vw, 15px);
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: clamp(6px, 1vw, 8px);
+  padding-left: clamp(16px, 3vw, 20px);
+  position: relative;
+}
+
+.cv-experience-list li::before {
+  content: '▶';
+  position: absolute;
+  left: 0;
+  color: #00d4ff;
+  font-size: clamp(10px, 1.8vw, 12px);
+}
+
+.civil-content .cv-experience-list li::before {
+  color: #ff8c00;
+}
+
+/* Certifications */
+.cv-certifications {
+  display: grid;
+  gap: clamp(12px, 2vw, 16px);
+}
+
+.cv-cert-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 16px);
+  background: rgba(255, 255, 255, 0.05);
+  padding: clamp(12px, 2vw, 16px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cv-cert-item i {
+  color: #00d4ff;
+  font-size: clamp(16px, 2.5vw, 20px);
+}
+
+.civil-content .cv-cert-item i {
+  color: #ff8c00;
+}
+
+.cv-cert-item span {
+  font-size: clamp(14px, 2.3vw, 16px);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .cv-modal-container {
+    padding: 10px;
+  }
+  
+  .cv-modal-content {
+    max-height: 90vh;
+  }
+  
+  .cv-modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .cv-modal-close {
+    align-self: flex-end;
+    margin-left: 0;
+  }
+  
+  .cv-tech-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cv-projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cv-modal-footer {
+    flex-direction: column-reverse;
+  }
+  
+  .cv-modal-footer .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Animations */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotateX(-15deg) rotateY(5deg) translateZ(-200px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg) rotateY(0deg) translateZ(0px);
+  }
+}
+
+@keyframes skillBarFill {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--skill-width);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cv-modal-content,
+  .cv-project-item,
+  .cv-modal-close,
+  .cv-modal-btn-primary,
+  .cv-modal-btn-secondary {
+    transition: none;
+  }
+  
+  .cv-skill-progress {
+    transition: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .cv-modal-content {
+    border: 2px solid #fff;
+  }
+  
+  .cv-section-title,
+  .cv-skill-name,
+  .cv-project-title {
+    color: #fff;
+  }
+}
+
+/* Print styles */
+@media print {
+  .cv-modal {
+    display: none;
+  }
+}
