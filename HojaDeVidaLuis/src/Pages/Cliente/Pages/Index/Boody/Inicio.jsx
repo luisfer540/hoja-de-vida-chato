@@ -1,5 +1,5 @@
 import styles from '../../../Styles/Index/Boody/Inicio.module.css';
-import { useState, useEffect } from 'react';
+
 import { ElectricBorder } from './ElectricBorder';
 import { useInicio } from '../../../Hooks/hooksCustom/Index/Boody/useInicio';
 
@@ -45,7 +45,7 @@ export const Inicio = () => {
             </p>
             <div className={styles.botones}>
 
-               {/* ✅ Botón con ElectricBorder */}
+               {/* 
               <ElectricBorder
                 color="#eeff02ff"
                 speed={1.2}
@@ -61,8 +61,9 @@ export const Inicio = () => {
                   Descargar Hoja de Vida
                 </a>
               </ElectricBorder>
+             
           
-                {/* ✅ Botón con ElectricBorder */}
+               
               <ElectricBorder
                 color="#1d7a00ff"
                 speed={1.2}
@@ -78,6 +79,7 @@ export const Inicio = () => {
                   Contáctame
                 </a>
               </ElectricBorder>
+               */}
             </div>
           </div>
         </div>
